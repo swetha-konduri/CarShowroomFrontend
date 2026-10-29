@@ -1,46 +1,28 @@
-console.log("About Page Loaded Successfully");
 
-// Welcome Message
-window.addEventListener("load", () => {
-    alert("Welcome To Swetha Luxury Cars 🚗");
-});
+// Automatically update the footer year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-// Review Cards Hover Effect
-const reviewBoxes = document.querySelectorAll(".review-box");
+// Smooth entrance animation for sections
+const sections = document.querySelectorAll(
+    ".intro, .stat-box, .service-box, .review-box"
+);
 
-reviewBoxes.forEach(box => {
-    box.addEventListener("mouseenter", () => {
-        box.style.transform = "scale(1.05)";
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+
+    sections.forEach((section) => {
+        section.classList.add("reveal");
+        observer.observe(section);
     });
-
-    box.addEventListener("mouseleave", () => {
-        box.style.transform = "scale(1)";
-    });
-});
-
-// Counter Animation
-const counters = document.querySelectorAll(".stat-box h2");
-
-counters.forEach(counter => {
-
-    const target = parseInt(counter.innerText);
-
-    if (!isNaN(target)) {
-
-        let count = 0;
-
-        const updateCounter = () => {
-
-            count += Math.ceil(target / 50);
-
-            if (count < target) {
-                counter.innerText = count + "+";
-                setTimeout(updateCounter, 40);
-            } else {
-                counter.innerText = target + "+";
-            }
-        };
-
-        updateCounter();
-    }
-});
+}

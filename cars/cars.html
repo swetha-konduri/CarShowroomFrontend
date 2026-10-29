@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../login/access-guard.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swetha Luxury Cars - Cars</title>
@@ -16,7 +17,32 @@
 </header>
 
 <section class="search-box">
-    <input type="text" id="searchInput" placeholder="Search Cars...">
+    <label class="sr-only" for="searchInput">Search cars</label>
+    <input type="search" id="searchInput" placeholder="Search by car name..." autocomplete="off">
+    <div class="filter-controls">
+        <label>
+            <span>Brand</span>
+            <select id="brandFilter">
+                <option value="">All brands</option>
+            </select>
+        </label>
+        <label>
+            <span>Maximum price (₹)</span>
+            <input type="number" id="maxPriceFilter" min="0" step="100000" placeholder="No limit">
+        </label>
+        <label>
+            <span>Sort by</span>
+            <select id="sortOrder">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to high</option>
+                <option value="price-high">Price: High to low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </label>
+        <button type="button" id="savedCarsToggle" aria-pressed="false">♡ Saved cars</button>
+        <button type="button" id="resetFilters">Reset filters</button>
+    </div>
+    <p id="resultsSummary" class="results-summary" aria-live="polite"></p>
 </section>
 
 <section class="cars-container" id="carsContainer">
@@ -240,6 +266,7 @@
 </div>
 
 </section>
+<p id="emptyState" class="empty-state" hidden>No cars match those filters. Try changing your search.</p>
 
 <script src="cars.js"></script>
 

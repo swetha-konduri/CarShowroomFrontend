@@ -1,95 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard</title>
-<link rel="stylesheet" href="dashboard.css">
-</head>
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Admin Dashboard | Swetha Luxury Cars</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
 <body>
 
-<div class="sidebar">
-    <h2>Admin Panel</h2>
+<div class="dashboard">
 
-    
-    <ul class="sidebar-menu">
-    <li><a href="../admin/addcar.html">Add Car</a></li>
-    <li><a href="../admin/managecars.html">Manage Cars</a></li>
-    <li><a href="../rentals/rentals.html">Rentals</a></li>
-    <li><a href="../carwash/carwash.html">Car Wash</a></li>
-    <li><a href="../testdrive/testdrive.html">Test Drives</a></li>
-    <li><a href="../users/users.html">Users</a></li>
-</ul>
-</div>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-<div class="main-content">
+        <a href="../home/index.html" class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-car-side"></i></span>
+            <span>Swetha <small>Luxury Cars</small></span>
+        </a>
 
-    <header>
-        <h1>Swetha Luxury Cars Admin Dashboard</h1>
-    </header>
+        <p class="menu-heading">MAIN MENU</p>
 
-    <div class="cards">
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
 
-        <div class="card">
-            <h2 id="cars">27</h2>
-            <p>Total Cars</p>
+            <a href="addcar.html" class="menu-link">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Car</span>
+            </a>
+
+            <a href="managecars.html" class="menu-link">
+                <i class="fa-solid fa-car"></i>
+                <span>Manage Cars</span>
+            </a>
+
+            <a href="../rentals/rentals.html" class="menu-link">
+                <i class="fa-solid fa-key"></i>
+                <span>Rentals</span>
+            </a>
+
+            <a href="../carwash/carwash.html" class="menu-link">
+                <i class="fa-solid fa-soap"></i>
+                <span>Car Wash</span>
+            </a>
+
+            <a href="../testdrive/testdrive.html" class="menu-link">
+                <i class="fa-solid fa-road"></i>
+                <span>Test Drives</span>
+            </a>
+
+            <a href="../users/users.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+           <a href="../comapre/compare.html" class="menu-link">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Compare Cars</span>
+            </a>
+
+            <a href="../emi/emi.html" class="menu-link">
+                <i class="fa-solid fa-calculator"></i>
+                <span>EMI Calculator</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../home/index.html" class="menu-link">
+                <i class="fa-solid fa-globe"></i>
+                <span>View Website</span>
+            </a>
         </div>
 
-        <div class="card">
-            <h2 id="rentals">145</h2>
-            <p>Rental Bookings</p>
-        </div>
+    </aside>
 
-        <div class="card">
-            <h2 id="wash">98</h2>
-            <p>Car Wash Orders</p>
-        </div>
+    <!-- Main Content -->
+    <main class="main-content">
 
-        <div class="card">
-            <h2 id="users">520</h2>
-            <p>Registered Users</p>
-        </div>
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
 
-    </div>
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome back! Here's what's happening with your showroom.</p>
+                </div>
+            </div>
 
-    <div class="table-section">
+            <div class="admin-profile">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Showroom Manager</small>
+                </div>
+            </div>
+        </header>
 
-        <h2>Recent Bookings</h2>
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-label">SHOWROOM MANAGEMENT</span>
+                <h2>Welcome to Swetha Luxury Cars</h2>
+                <p>Manage your cars, bookings and customer services from one place.</p>
+            </div>
 
-        <table>
+            <div class="banner-icon">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+        </section>
 
-            <tr>
-                <th>Name</th>
-                <th>Car</th>
-                <th>Date</th>
-            </tr>
+        <!-- Statistics -->
+        <section class="stats-grid">
 
-            <tr>
-                <td>Swetha</td>
-                <td>BMW M4</td>
-                <td>20-08-2026</td>
-            </tr>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <span class="stat-tag">Inventory</span>
+                </div>
+                <p>Total Cars</p>
+                <h2 id="cars">27</h2>
+                <a href="managecars.html">Manage inventory <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
-            <tr>
-                <td>Sai</td>
-                <td>Audi R8</td>
-                <td>21-08-2026</td>
-            </tr>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <span class="stat-tag">Bookings</span>
+                </div>
+                <p>Rental Bookings</p>
+                <h2 id="rentals">145</h2>
+                <a href="../rentals/rentals.html">View rentals <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
-            <tr>
-                <td>Anu</td>
-                <td>Mahindra Thar</td>
-                <td>22-08-2026</td>
-            </tr>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-soap"></i>
+                    </div>
+                    <span class="stat-tag">Services</span>
+                </div>
+                <p>Car Wash Orders</p>
+                <h2 id="wash">98</h2>
+                <a href="../carwash/carwash.html">View services <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
-        </table>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="stat-tag">Community</span>
+                </div>
+                <p>Registered Users</p>
+                <h2 id="users">520</h2>
+                <a href="../users/users.html">View users <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
-    </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="section-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Frequently used showroom tools</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="addcar.html" class="action-card">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add New Car</span>
+                    <small>Add a vehicle to inventory</small>
+                </a>
+
+                <a href="managecars.html" class="action-card">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Manage Cars</span>
+                    <small>View and manage vehicles</small>
+                </a>
+
+                <a href="../testdrive/testdrive.html" class="action-card">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Test Drives</span>
+                    <small>Open test drive page</small>
+                </a>
+
+                <a href="../comapre/compare.html" class="action-card">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Compare Cars</span>
+                    <small>Compare vehicle details</small>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Recent Bookings -->
+        <section class="section-card bookings-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Bookings</h2>
+                    <p>Sample booking activity</p>
+                </div>
+
+                <a href="../rentals/rentals.html" class="view-all">
+                    View Rentals <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Car</th>
+                            <th>Booking Date</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="customer">
+                                    <span class="customer-avatar">S</span>
+                                    <span>Swetha</span>
+                                </div>
+                            </td>
+                            <td>BMW M4</td>
+                            <td>20 Aug 2026</td>
+                            <td>Car Rental</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="customer">
+                                    <span class="customer-avatar blue-avatar">S</span>
+                                    <span>Sai</span>
+                                </div>
+                            </td>
+                            <td>Audi R8</td>
+                            <td>21 Aug 2026</td>
+                            <td>Test Drive</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="customer">
+                                    <span class="customer-avatar purple-avatar">A</span>
+                                    <span>Anu</span>
+                                </div>
+                            </td>
+                            <td>Mahindra Thar</td>
+                            <td>22 Aug 2026</td>
+                            <td>Car Rental</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="demo-note">
+                <i class="fa-solid fa-circle-info"></i>
+                These are sample records. Live booking data requires a database connection.
+            </p>
+
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Swetha Luxury Cars. Admin Dashboard.</p>
+            <a href="../home/index.html">Back to Website</a>
+        </footer>
+
+    </main>
 
 </div>
 
 <script src="dashboard.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Cars | Swetha Luxury Cars</title>
+    <link rel="stylesheet" href="managecars.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <a href="../home/index.html" class="brand">
+            <i class="fa-solid fa-car-side"></i>
+            <span>SWETHA<small>LUXURY CARS</small></span>
+        </a>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="addcar.html" class="menu-link">
+                <i class="fa-solid fa-circle-plus"></i> Add Car
+            </a>
+            <a href="managecars.html" class="menu-link active">
+                <i class="fa-solid fa-car"></i> Manage Cars
+            </a>
+            <a href="../rentals/rentals.html" class="menu-link">
+                <i class="fa-solid fa-key"></i> Rentals
+            </a>
+            <a href="../carwash/carwash.html" class="menu-link">
+                <i class="fa-solid fa-soap"></i> Car Wash
+            </a>
+            <a href="../testdrive/testdrive.html" class="menu-link">
+                <i class="fa-solid fa-road"></i> Test Drives
+            </a>
+            <a href="../home/index.html" class="menu-link">
+                <i class="fa-solid fa-globe"></i> Visit Website
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Admin Panel<small>Manage your showroom</small></span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ADMINISTRATION / INVENTORY</p>
+                <h1>Manage Cars</h1>
+                <p class="subtitle">View, search and manage your showroom inventory.</p>
+            </div>
+            <a href="addcar.html" class="add-btn">
+                <i class="fa-solid fa-plus"></i> Add New Car
+            </a>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon gold"><i class="fa-solid fa-car"></i></div>
+                <div><p>Total Cars</p><h2 id="totalCars">0</h2></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div>
+                <div><p>Available Cars</p><h2 id="availableCars">0</h2></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                <div><p>Inventory Value</p><h2 id="inventoryValue">₹0</h2></div>
+            </div>
+        </section>
+
+        <section class="inventory-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Car Inventory</h2>
+                    <p>All cars added to your showroom</p>
+                </div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchInput"
+                           placeholder="Search by car name...">
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CAR DETAILS</th>
+                            <th>PRICE</th>
+                            <th>RENT / DAY</th>
+                            <th>FUEL TYPE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyState" class="empty-state" hidden>
+                <i class="fa-solid fa-car-side"></i>
+                <h3>No cars found</h3>
+                <p>Add a new car or try another search.</p>
+                <a href="addcar.html" class="add-btn">Add Your First Car</a>
+            </div>
+
+            <div class="table-footer">
+                <span id="showingCount">Showing 0 cars</span>
+                <button id="clearSearch" class="clear-btn">Clear Search</button>
+            </div>
+        </section>
+
+        <footer>© 2026 Swetha Luxury Cars. All rights reserved.</footer>
+    </main>
+</div>
+
+<div id="editModal" class="modal" hidden>
+    <div class="modal-box">
+        <button type="button" id="closeModal" class="close-btn"
+                aria-label="Close">&times;</button>
+        <p class="eyebrow">INVENTORY MANAGEMENT</p>
+        <h2>Edit Car Details</h2>
+
+        <form id="editForm">
+            <input type="hidden" id="editIndex">
+
+            <label for="editName">Car Name</label>
+            <input id="editName" required>
+
+            <label for="editPrice">Price (₹)</label>
+            <input id="editPrice" type="number" min="1" required>
+
+            <label for="editRent">Rent Per Day (₹)</label>
+            <input id="editRent" type="number" min="0" required>
+
+            <label for="editFuel">Fuel Type</label>
+            <select id="editFuel" required>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="CNG">CNG</option>
+            </select>
+
+            <label for="editImage">Image URL</label>
+            <input id="editImage" type="url" placeholder="https://...">
+
+            <label for="editDescription">Description</label>
+            <textarea id="editDescription" rows="3"></textarea>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelEdit" class="cancel-btn">Cancel</button>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="managecars.js"></script>
+</body>
+</html>

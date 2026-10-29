@@ -1,34 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swetha Luxury Cars - EMI Calculator</title>
-<link rel="stylesheet" href="emi.css">
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car EMI Calculator | Swetha Luxury Cars</title>
+    <link rel="stylesheet" href="emi.css">
 </head>
-
 <body>
 
-<header>
-    <h1>💰 EMI Calculator</h1>
-    <p>Calculate Your Car Loan EMI</p>
+<header class="navbar">
+    <a href="../home/index.html" class="logo">SWETHA <span>LUXURY CARS</span></a>
+
+    <nav>
+        <a href="../home/index.html">Home</a>
+        <a href="../cars/cars.html">Cars</a>
+        <a href="../rentals/rentals.html">Rentals</a>
+        <a href="../carwash/carwash.html">Car Wash</a>
+        <a href="../comapre/compare.html">Compare</a>
+        <a href="emi.html" class="active">EMI Calculator</a>
+        <a href="../testdrive/testdrive.html">Test Drive</a>
+    </nav>
 </header>
 
-<div class="emi-container">
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">SMART FINANCING • LUXURY DRIVING</p>
+        <h1>Your Dream Car.<br><span>Affordable EMIs.</span></h1>
+        <p>Calculate your monthly car loan payments and plan your next drive with confidence.</p>
+        <a href="#calculator" class="hero-btn">Calculate Your EMI ↓</a>
+    </div>
+</section>
 
-    <input type="number" id="amount" placeholder="Car Price (₹)">
+<main id="calculator" class="calculator-section">
+    <div class="section-heading">
+        <p>PLAN YOUR PURCHASE</p>
+        <h2>Car EMI Calculator</h2>
+        <span>Adjust the values to estimate your monthly payment.</span>
+    </div>
 
-    <input type="number" id="rate" placeholder="Interest Rate (%)">
+    <div class="calculator">
+        <div class="form-panel">
+            <h3>Loan Details</h3>
 
-    <input type="number" id="years" placeholder="Loan Tenure (Years)">
+            <label for="carSelect">Select a car</label>
+            <select id="carSelect">
+                <option value="9000000">BMW M4 — ₹90,00,000</option>
+                <option value="20000000">Audi R8 — ₹2,00,00,000</option>
+                <option value="15000000">Mercedes AMG GT — ₹1,50,00,000</option>
+                <option value="40000000">Lamborghini Huracan — ₹4,00,00,000</option>
+                <option value="35000000">Ferrari 488 — ₹3,50,00,000</option>
+                <option value="1500000">Mahindra Thar — ₹15,00,000</option>
+                <option value="3500000">Toyota Fortuner — ₹35,00,000</option>
+                <option value="2000000">Hyundai Creta — ₹20,00,000</option>
+                <option value="custom">Enter a custom price</option>
+            </select>
 
-    <button onclick="calculateEMI()">Calculate EMI</button>
+            <label for="customPrice">Custom car price (₹)</label>
+            <input type="number" id="customPrice" placeholder="Enter car price" min="1">
 
-    <div id="result"></div>
+            <div class="field-heading">
+                <label for="downPayment">Down Payment</label>
+                <strong id="downPaymentValue">₹9,00,000</strong>
+            </div>
+            <input type="range" id="downPayment" min="0" max="9000000" step="10000" value="900000">
+            <div class="range-labels">
+                <span>₹0</span><span id="maxDownPayment">₹90,00,000</span>
+            </div>
 
-</div>
+            <div class="field-heading">
+                <label for="interestRate">Annual Interest Rate</label>
+                <strong><span id="interestValue">9</span>%</strong>
+            </div>
+            <input type="range" id="interestRate" min="1" max="20" step="0.25" value="9">
+            <div class="range-labels"><span>1%</span><span>20%</span></div>
+
+            <div class="field-heading">
+                <label for="loanTenure">Loan Tenure</label>
+                <strong><span id="tenureValue">5</span> Years</strong>
+            </div>
+            <input type="range" id="loanTenure" min="1" max="7" step="1" value="5">
+            <div class="range-labels"><span>1 year</span><span>7 years</span></div>
+
+            <button id="calculateBtn" class="calculate-btn">Calculate EMI</button>
+        </div>
+
+        <div class="result-panel">
+            <p class="result-label">YOUR ESTIMATED MONTHLY EMI</p>
+            <h2 id="monthlyEMI">₹0</h2>
+            <p class="result-note">Estimated payment per month</p>
+
+            <div class="result-divider"></div>
+
+            <div class="result-row">
+                <span>Car Price</span>
+                <strong id="carPriceResult">₹0</strong>
+            </div>
+            <div class="result-row">
+                <span>Down Payment</span>
+                <strong id="downPaymentResult">₹0</strong>
+            </div>
+            <div class="result-row">
+                <span>Loan Amount</span>
+                <strong id="loanAmountResult">₹0</strong>
+            </div>
+            <div class="result-row">
+                <span>Total Interest</span>
+                <strong id="totalInterest">₹0</strong>
+            </div>
+            <div class="result-row total-row">
+                <span>Total Loan Repayment</span>
+                <strong id="totalPayment">₹0</strong>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Note:</strong> This is an estimate only. Actual EMI may differ based on lender terms, fees, insurance and other charges.
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Swetha Luxury Cars. Drive Your Dream.</p>
+</footer>
 
 <script src="emi.js"></script>
-
 </body>
 </html>

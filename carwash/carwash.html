@@ -1,72 +1,360 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swetha Luxury Cars - Car Wash</title>
-<link rel="stylesheet" href="carwash.css">
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Car Wash | Swetha Luxury Cars</title>
+
+    <link rel="stylesheet" href="carwash.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<header>
-    <h1>🧼 Swetha Luxury Car Wash</h1>
-    <p>Premium Cleaning Services For Your Car</p>
+<!-- Navigation -->
+<nav class="navbar">
+    <a href="../home/index.html" class="logo">
+        <i class="fa-solid fa-car-side"></i>
+        Swetha <span>Luxury Cars</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="../home/index.html">Home</a>
+        <a href="../cars/cars.html">Cars</a>
+        <a href="../rentals/rentals.html">Rentals</a>
+        <a href="carwash.html" class="active">Car Wash</a>
+        <a href="../comapre/compare.html">Compare</a>
+        <a href="../emi/emi.html">EMI</a>
+        <a href="../testdrive/testdrive.html">Test Drive</a>
+        <a href="../aboutus/aboutus.html">About Us</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="eyebrow">
+            <i class="fa-solid fa-sparkles"></i>
+            PREMIUM CAR CARE
+        </span>
+
+        <h1>Give Your Car<br><span>The Luxury Treatment.</span></h1>
+
+        <p>
+            From everyday cleaning to premium detailing,
+            keep your car shining with professional car care services.
+        </p>
+
+        <a href="#services" class="primary-btn">
+            Explore Services <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <div class="hero-features">
+            <span><i class="fa-solid fa-check-circle"></i> Quality Care</span>
+            <span><i class="fa-solid fa-check-circle"></i> Premium Products</span>
+            <span><i class="fa-solid fa-check-circle"></i> Easy Booking</span>
+        </div>
+    </div>
 </header>
 
-<section class="wash-container">
+<!-- Services -->
+<main>
+    <section class="services-section" id="services">
 
-    <div class="wash-card">
-        <img src="https://tse4.mm.bing.net/th/id/OIP.6ROdWVd6Kp-h37VtRcJBUwHaE8?r=0&pid=Api&P=0&h=180" alt="Basic Wash">
-        <h2>Basic Wash</h2>
-        <p>Exterior Cleaning</p>
-        <p>₹499</p>
-        <button>Book Service</button>
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">OUR SERVICES</span>
+                <h2>Choose Your Car Care</h2>
+                <p>Find the right treatment for your vehicle and budget.</p>
+            </div>
+
+            <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="serviceSearch"
+                       placeholder="Search services..." aria-label="Search car wash services">
+            </label>
+        </div>
+
+        <div class="service-grid" id="serviceGrid">
+
+            <article class="wash-card" data-name="Basic Wash">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80"
+                         alt="Basic exterior car wash" loading="lazy">
+                    <span class="image-label">ESSENTIAL CARE</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="service-number">01 / WASH</span>
+                    <h3>Basic Wash</h3>
+                    <p>Exterior cleaning to remove dust, dirt and everyday road grime.</p>
+
+                    <div class="service-bottom">
+                        <div class="price">₹499 <small>/ service</small></div>
+                        <button class="book-btn" type="button"
+                                data-service="Basic Wash" data-price="499">
+                            Book Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="wash-card" data-name="Premium Wash">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80"
+                         alt="Premium car cleaning" loading="lazy">
+                    <span class="image-label">MOST POPULAR</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="service-number">02 / WASH</span>
+                    <h3>Premium Wash</h3>
+                    <p>Exterior wash with interior cleaning for a fresh, polished finish.</p>
+
+                    <div class="service-bottom">
+                        <div class="price">₹999 <small>/ service</small></div>
+                        <button class="book-btn" type="button"
+                                data-service="Premium Wash" data-price="999">
+                            Book Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="wash-card" data-name="Interior Cleaning">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80"
+                         alt="Car interior cleaning" loading="lazy">
+                    <span class="image-label">INTERIOR CARE</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="service-number">03 / CLEAN</span>
+                    <h3>Interior Cleaning</h3>
+                    <p>Deep vacuuming and interior cleaning for seats, carpets and cabin surfaces.</p>
+
+                    <div class="service-bottom">
+                        <div class="price">₹1,499 <small>/ service</small></div>
+                        <button class="book-btn" type="button"
+                                data-service="Interior Cleaning" data-price="1499">
+                            Book Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="wash-card" data-name="Ceramic Coating">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
+                         alt="Luxury car paint finish" loading="lazy">
+                    <span class="image-label">PREMIUM CARE</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="service-number">04 / PROTECT</span>
+                    <h3>Ceramic Coating</h3>
+                    <p>Premium paint-protection treatment designed to enhance gloss and help protect the finish.</p>
+
+                    <div class="service-bottom">
+                        <div class="price">₹9,999 <small>/ service</small></div>
+                        <button class="book-btn" type="button"
+                                data-service="Ceramic Coating" data-price="9999">
+                            Book Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="wash-card" data-name="Foam Wash">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80"
+                         alt="Foam car wash" loading="lazy">
+                    <span class="image-label">DEEP CLEAN</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="service-number">05 / FOAM</span>
+                    <h3>Foam Wash</h3>
+                    <p>Foam-based exterior cleaning to lift dirt and leave your vehicle looking fresh.</p>
+
+                    <div class="service-bottom">
+                        <div class="price">₹799 <small>/ service</small></div>
+                        <button class="book-btn" type="button"
+                                data-service="Foam Wash" data-price="799">
+                            Book Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="wash-card" data-name="Full Car Detailing">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
+                         alt="Premium car detailing" loading="lazy">
+                    <span class="image-label">ULTIMATE CARE</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="service-number">06 / DETAIL</span>
+                    <h3>Full Car Detailing</h3>
+                    <p>A comprehensive cleaning and detailing package for a refreshed vehicle finish.</p>
+
+                    <div class="service-bottom">
+                        <div class="price">₹4,999 <small>/ service</small></div>
+                        <button class="book-btn" type="button"
+                                data-service="Full Car Detailing" data-price="4999">
+                            Book Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <p id="noResults" class="no-results" hidden>
+            No services found. Try another search.
+        </p>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="benefits-section">
+        <div class="benefits-heading">
+            <span class="eyebrow">WHY CHOOSE US</span>
+            <h2>Care That Goes Beyond Cleaning</h2>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit">
+                <i class="fa-solid fa-gem"></i>
+                <h3>Premium Care</h3>
+                <p>Carefully selected cleaning methods for your vehicle.</p>
+            </div>
+
+            <div class="benefit">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Easy Scheduling</h3>
+                <p>Choose a convenient date and time for your service request.</p>
+            </div>
+
+            <div class="benefit">
+                <i class="fa-solid fa-car"></i>
+                <h3>Multiple Services</h3>
+                <p>Choose basic cleaning, deep cleaning or detailing.</p>
+            </div>
+
+            <div class="benefit">
+                <i class="fa-solid fa-hand-sparkles"></i>
+                <h3>Attention to Detail</h3>
+                <p>Give your car the care it deserves, inside and out.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- One Common Booking Form -->
+<div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="booking-box" role="dialog" aria-modal="true"
+         aria-labelledby="bookingTitle">
+
+        <button type="button" class="close-btn" id="closeModal"
+                aria-label="Close booking form">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <span class="eyebrow">BOOK YOUR SERVICE</span>
+        <h2 id="bookingTitle">Schedule Car Care</h2>
+        <p class="modal-description">
+            Enter your details to submit a car wash service request.
+        </p>
+
+        <form id="bookingForm">
+
+            <label for="serviceName">Selected Service</label>
+            <input type="text" id="serviceName" readonly required>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input type="text" id="customerName"
+                           maxlength="80" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Mobile Number *</label>
+                    <input type="tel" id="customerPhone"
+                           inputmode="numeric" maxlength="10"
+                           placeholder="10-digit number" required>
+                </div>
+            </div>
+
+            <label for="carModel">Car Model *</label>
+            <input type="text" id="carModel"
+                   maxlength="80" placeholder="e.g. BMW M4" required>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="serviceDate">Service Date *</label>
+                    <input type="date" id="serviceDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceTime">Preferred Time *</label>
+                    <select id="serviceTime" required>
+                        <option value="">Select time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">01:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                        <option value="17:00">05:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="booking-total">
+                <span>Service Price</span>
+                <strong id="servicePrice">₹0</strong>
+            </div>
+
+            <button type="submit" class="confirm-btn">
+                Submit Booking Request
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p id="bookingMessage" class="booking-message" role="status"></p>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <a href="../home/index.html" class="footer-logo">
+        <i class="fa-solid fa-car-side"></i> Swetha Luxury Cars
+    </a>
+
+    <p>Premium car care for every journey.</p>
+
+    <div class="footer-links">
+        <a href="../home/index.html">Home</a>
+        <a href="../cars/cars.html">Cars</a>
+        <a href="../rentals/rentals.html">Rentals</a>
+        <a href="../aboutus/aboutus.html">About Us</a>
     </div>
 
-    <div class="wash-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.jsDeWaBHuNEQaLvgfylmogHaEK?r=0&pid=Api&P=0&h=180" alt="Premium Wash">
-        <h2>Premium Wash</h2>
-        <p>Exterior + Interior Cleaning</p>
-        <p>₹999</p>
-        <button>Book Service</button>
-    </div>
-
-    <div class="wash-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.PVW8VhmJQu-NPnNs5eshsgHaEO?r=0&pid=Api&P=0&h=180" alt="Interior Cleaning">
-        <h2>Interior Cleaning</h2>
-        <p>Deep Interior Vacuum</p>
-        <p>₹1,499</p>
-        <button>Book Service</button>
-    </div>
-
-    <div class="wash-card">
-        <img src="https://lirp.cdn-website.com/b11a35f6/dms3rep/multi/opt/ceramic+coating+for+cars+near+me-1920w.jpg" alt="Ceramic Coating">
-        <h2>Ceramic Coating</h2>
-        <p>Premium Paint Protection</p>
-        <p>₹9,999</p>
-        <button>Book Service</button>
-    </div>
-
-    <div class="wash-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.n5mbLmogv3HqaGr_YYgE0QHaE7?r=0&pid=Api&P=0&h=180" alt="Foam Wash">
-        <h2>Foam Wash</h2>
-        <p>Luxury Foam Cleaning</p>
-        <p>₹799</p>
-        <button>Book Service</button>
-    </div>
-
-    <div class="wash-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.x6eGtM_YIVGIE0pEkvh3WAHaHa?r=0&pid=Api&P=0&h=180" alt="Detailing">
-        <h2>Full Car Detailing</h2>
-        <p>Complete Premium Detailing</p>
-        <p>₹4,999</p>
-        <button>Book Service</button>
-    </div>
-
-</section>
+    <small>© 2026 Swetha Luxury Cars. All rights reserved.</small>
+</footer>
 
 <script src="carwash.js"></script>
-
 </body>
 </html>

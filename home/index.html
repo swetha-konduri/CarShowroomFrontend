@@ -1,57 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swetha Luxury Cars</title>
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Swetha Luxury Cars</title>
 
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
-<nav class="navbar">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
 
-    <div class="logo">Swetha Luxury Cars</div>
-
-    <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="../cars/cars.html">Cars</a></li>
-        <li><a href="../rentals/rentals.html">Rentals</a></li>
-        <li><a href="../carwash/carwash.html">Car Wash</a></li>
-        <li><a href="../compare/compare.html">Compare</a></li>
-        <li><a href="../emi/emi.html">EMI</a></li>
-        <li><a href="../testdrive/testdrive.html">Test Drive</a></li>
-        <li><a href="../aboutus/aboutus.html">About Us</a></li>
-    </ul>
-
-</nav>
-
-<section class="hero">
-
-    <div class="overlay"></div>
-
-    <div class="hero-content">
-
-        <h1>Drive Your Dream Car Today</h1>
-
-        <p>
-            Luxury Cars • Premium Rentals • Car Wash • Test Drive
-        </p>
-
-        <a href="../cars/cars.html">
-            <button class="btn">Explore Cars</button>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-car"></i>
+            Swetha Luxury Cars
         </a>
 
-    </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="../cars/cars.html"><i class="fa-solid fa-car-side"></i> Cars</a></li>
+            <li><a href="../rentals/rentals.html"><i class="fa-solid fa-key"></i> Rentals</a></li>
+            <li><a href="../carwash/carwash.html"><i class="fa-solid fa-soap"></i> Car Wash</a></li>
+           <li>
+    <a href="../comapre/compare.html">Compare</a>
+</li>
+            <li><a href="../emi/emi.html"><i class="fa-solid fa-calculator"></i> EMI</a></li>
+            <li><a href="../testdrive/testdrive.html"><i class="fa-solid fa-road"></i> Test Drive</a></li>
+            <li><a href="../aboutus/aboutus.html"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+        </ul>
 
-</section>
+    </nav>
 
+    <!-- Hero Section -->
+    <section class="hero">
 
-<script src="home.js"></script>
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO SWETHA LUXURY CARS</p>
+
+            <h1>Drive Your <span>Dream Car</span> Today</h1>
+
+            <p class="description">
+                Explore luxury cars, book premium rentals, compare vehicles
+                and experience the joy of driving.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="../cars/cars.html" class="btn primary-btn">
+                    Explore Cars <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="../testdrive/testdrive.html" class="btn secondary-btn">
+                    Book a Test Drive
+                </a>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fa-solid fa-car"></i>
+                    <h3>Luxury Cars</h3>
+                    <p>Discover your favourite car</p>
+                </div>
+
+                <div class="feature">
+                    <i class="fa-solid fa-key"></i>
+                    <h3>Easy Rentals</h3>
+                    <p>Book your next journey</p>
+                </div>
+
+                <div class="feature">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Trusted Service</h3>
+                    <p>A better driving experience</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Quick Services -->
+    <section class="services">
+
+        <h2>Explore Our Services</h2>
+        <p class="section-description">
+            Everything you need for your driving experience in one place.
+        </p>
+
+        <div class="service-container">
+
+            <a href="../cars/cars.html" class="service-card">
+                <i class="fa-solid fa-car-side"></i>
+                <h3>Browse Cars</h3>
+                <p>Explore our collection of vehicles.</p>
+                <span>View Cars <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="../rentals/rentals.html" class="service-card">
+                <i class="fa-solid fa-key"></i>
+                <h3>Car Rentals</h3>
+                <p>Find a car for your next trip.</p>
+                <span>Book Now <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="../comapre/compare.html" class="service-card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>Compare Cars</h3>
+                <p>Compare car specifications side by side.</p>
+                <span>Compare Now <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="../emi/emi.html" class="service-card">
+                <i class="fa-solid fa-calculator"></i>
+                <h3>EMI Calculator</h3>
+                <p>Estimate your monthly car payments.</p>
+                <span>Calculate EMI <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="../carwash/carwash.html" class="service-card">
+                <i class="fa-solid fa-soap"></i>
+                <h3>Car Wash</h3>
+                <p>Explore our car cleaning services.</p>
+                <span>Explore Service <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="../testdrive/testdrive.html" class="service-card">
+                <i class="fa-solid fa-road"></i>
+                <h3>Test Drive</h3>
+                <p>Arrange a test drive for your favourite car.</p>
+                <span>Book Test Drive <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h3>Swetha Luxury Cars</h3>
+        <p>Your journey to the perfect car starts here.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="../aboutus/aboutus.html">About Us</a>
+            <a href="../cars/cars.html">Cars</a>
+            <a href="../comapre/compare.html">Compare</a>
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 Swetha Luxury Cars. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="home.js"></script>
 
 </body>
 </html>
-

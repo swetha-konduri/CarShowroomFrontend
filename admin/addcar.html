@@ -1,41 +1,327 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Car - Admin</title>
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="addcar.css">
+    <title>Add New Car | Swetha Luxury Cars</title>
+
+    <link rel="stylesheet" href="addcar.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
-<div class="container">
+<div class="dashboard">
 
-    <div class="form-box">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-        <h1>🚗 Add New Car</h1>
+        <a href="../home/index.html" class="brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>Swetha <small>Luxury Cars</small></span>
+        </a>
 
-        <input type="text" placeholder="Car Name">
+        <p class="menu-heading">MAIN MENU</p>
 
-        <input type="text" placeholder="Car Price">
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
 
-        <input type="text" placeholder="Rent Per Day">
+            <a href="addcar.html" class="menu-link active">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Car</span>
+            </a>
 
-        <input type="text" placeholder="Top Speed">
+            <a href="managecars.html" class="menu-link">
+                <i class="fa-solid fa-car"></i>
+                <span>Manage Cars</span>
+            </a>
 
-        <input type="text" placeholder="Fuel Type">
+            <a href="../rentals/rentals.html" class="menu-link">
+                <i class="fa-solid fa-key"></i>
+                <span>Rentals</span>
+            </a>
 
-        <input type="text" placeholder="Mileage">
+            <a href="../carwash/carwash.html" class="menu-link">
+                <i class="fa-solid fa-soap"></i>
+                <span>Car Wash</span>
+            </a>
 
-        <input type="text" placeholder="Image URL">
+            <a href="../testdrive/testdrive.html" class="menu-link">
+                <i class="fa-solid fa-road"></i>
+                <span>Test Drives</span>
+            </a>
 
-        <textarea placeholder="Car Description"></textarea>
+            <a href="../users/users.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
 
-        <button>Add Car</button>
+            <a href="../comapre/compare.html" class="menu-link">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Compare Cars</span>
+            </a>
+        </nav>
 
-    </div>
+        <div class="sidebar-bottom">
+            <a href="../home/index.html" class="menu-link">
+                <i class="fa-solid fa-globe"></i>
+                <span>View Website</span>
+            </a>
+        </div>
+    </aside>
 
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">Dashboard / <span>Add Car</span></div>
+                    <h1>Add New Car</h1>
+                    <p>Add a new vehicle to your showroom inventory.</p>
+                </div>
+            </div>
+
+            <a href="managecars.html" class="outline-btn">
+                <i class="fa-solid fa-list"></i> Manage Cars
+            </a>
+        </header>
+
+        <!-- Page Banner -->
+        <section class="page-banner">
+            <div>
+                <span class="banner-label">VEHICLE INVENTORY</span>
+                <h2>Bring a New Car to Your Showroom</h2>
+                <p>Enter the vehicle information and preview it before saving.</p>
+            </div>
+
+            <div class="banner-icon">
+                <i class="fa-solid fa-car-rear"></i>
+            </div>
+        </section>
+
+        <form id="addCarForm">
+
+            <div class="content-grid">
+
+                <!-- Form -->
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <div class="heading-icon">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <div>
+                            <h2>Vehicle Information</h2>
+                            <p>Enter the basic details of the car.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="carName">Car Name <span>*</span></label>
+                            <input type="text" id="carName" name="carName"
+                                   placeholder="e.g. BMW M4" maxlength="80" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="brand">Brand <span>*</span></label>
+                            <select id="brand" name="brand" required>
+                                <option value="">Select brand</option>
+                                <option>BMW</option>
+                                <option>Audi</option>
+                                <option>Mercedes-Benz</option>
+                                <option>Lamborghini</option>
+                                <option>Ferrari</option>
+                                <option>Mahindra</option>
+                                <option>Toyota</option>
+                                <option>Range Rover</option>
+                                <option>Hyundai</option>
+                                <option>Tata</option>
+                                <option>Maruti Suzuki</option>
+                                <option>Kia</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">Car Price (₹) <span>*</span></label>
+                            <input type="number" id="price" name="price"
+                                   placeholder="e.g. 9000000"
+                                   min="1" step="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rent">Rent Per Day (₹)</label>
+                            <input type="number" id="rent" name="rent"
+                                   placeholder="e.g. 15000" min="0" step="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fuel">Fuel Type <span>*</span></label>
+                            <select id="fuel" name="fuel" required>
+                                <option value="">Select fuel type</option>
+                                <option>Petrol</option>
+                                <option>Diesel</option>
+                                <option>Electric</option>
+                                <option>Hybrid</option>
+                                <option>CNG</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transmission">Transmission</label>
+                            <select id="transmission" name="transmission">
+                                <option value="">Select transmission</option>
+                                <option>Automatic</option>
+                                <option>Manual</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="speed">Top Speed (km/h)</label>
+                            <input type="number" id="speed" name="speed"
+                                   placeholder="e.g. 250" min="1" max="600">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mileage">Mileage / Range</label>
+                            <input type="text" id="mileage" name="mileage"
+                                   placeholder="e.g. 12 km/l or 400 km">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="category">Vehicle Category</label>
+                            <select id="category" name="category">
+                                <option value="">Select category</option>
+                                <option>Luxury Sedan</option>
+                                <option>Luxury Coupe</option>
+                                <option>Sports Car</option>
+                                <option>Supercar</option>
+                                <option>SUV</option>
+                                <option>Hatchback</option>
+                                <option>Electric Car</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="imageUrl">Car Image URL <span>*</span></label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-link"></i>
+                                <input type="url" id="imageUrl" name="imageUrl"
+                                       placeholder="https://example.com/car.jpg" required>
+                            </div>
+                            <small>Paste a direct image URL beginning with https://</small>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">Car Description</label>
+                            <textarea id="description" name="description" rows="4"
+                                      maxlength="500"
+                                      placeholder="Write a short description about this car..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="cancel-btn" id="resetBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Form
+                        </button>
+
+                        <button type="submit" class="save-btn">
+                            <i class="fa-solid fa-plus"></i> Add Car to Inventory
+                        </button>
+                    </div>
+
+                    <p id="formMessage" class="form-message" role="status"></p>
+
+                </section>
+
+                <!-- Live Preview -->
+                <aside class="preview-panel">
+
+                    <div class="preview-heading">
+                        <h2>Live Preview</h2>
+                        <span><i class="fa-solid fa-eye"></i> Preview</span>
+                    </div>
+
+                    <div class="preview-card">
+                        <div class="preview-image-wrap">
+                            <img id="previewImage"
+                                 src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
+                                 alt="Car preview">
+
+                            <span class="preview-badge">NEW ARRIVAL</span>
+                        </div>
+
+                        <div class="preview-details">
+                            <span id="previewCategory" class="preview-category">
+                                YOUR CAR CATEGORY
+                            </span>
+
+                            <h3 id="previewName">Your Car Name</h3>
+
+                            <p id="previewDescription">
+                                Your car description will appear here.
+                            </p>
+
+                            <div class="preview-price">
+                                <span>Car Price</span>
+                                <strong id="previewPrice">₹0</strong>
+                            </div>
+
+                            <div class="preview-specs">
+                                <div>
+                                    <i class="fa-solid fa-gas-pump"></i>
+                                    <span id="previewFuel">Fuel type</span>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-gauge-high"></i>
+                                    <span id="previewSpeed">Top speed</span>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-gears"></i>
+                                    <span id="previewTransmission">Transmission</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-tip">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div>
+                            <strong>Pro Tip</strong>
+                            <p>Use a clear, high-quality car image for a professional showroom listing.</p>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+        </form>
+
+        <footer class="footer">
+            <span>© 2026 Swetha Luxury Cars</span>
+            <span>Admin Inventory Management</span>
+        </footer>
+
+    </main>
 </div>
+
 <script src="addcar.js"></script>
 </body>
 </html>

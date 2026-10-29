@@ -1,37 +1,161 @@
-body{
-    background:#08142c;
-    color:white;
-    font-family:Arial;
-    text-align:center;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header{
-    background:#111827;
-    padding:20px;
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #222;
+    min-height: 100vh;
 }
 
-h1{
-    color:orange;
+header {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
 }
 
-.compare-box{
-    margin-top:40px;
+header h1 {
+    margin-bottom: 10px;
 }
 
-select{
-    padding:12px;
-    width:250px;
-    margin:10px;
+header p {
+    color: #d1d5db;
+    margin-bottom: 18px;
 }
 
-button{
-    padding:12px 25px;
-    background:orange;
-    border:none;
-    cursor:pointer;
+.back-btn {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: #374151;
+    padding: 10px 16px;
+    border-radius: 6px;
 }
 
-#result{
-    margin-top:40px;
-    font-size:22px;
+.back-btn:hover {
+    background: #4b5563;
+}
+
+.compare-box {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.car-selectors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.clear-btn {
+    background: #64748b;
+}
+
+.clear-btn:hover {
+    background: #475569;
+}
+
+#message {
+    margin-top: 18px;
+    color: #b91c1c;
+}
+
+#result {
+    margin-top: 25px;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.car-result {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.car-result h2 {
+    padding: 18px;
+    background: #eaf0ff;
+    font-size: 20px;
+}
+
+.car-result .detail {
+    padding: 14px 18px;
+    border-top: 1px solid #eee;
+}
+
+.car-result .detail strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+}
+
+.car-result .price {
+    color: #047857;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .compare-box {
+        margin: 20px 12px;
+        padding: 18px;
+    }
+
+    .car-selectors,
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
 }

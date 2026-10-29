@@ -1,228 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swetha Luxury Cars - Rentals</title>
-<link rel="stylesheet" href="rentals.css">
+    <script src="../login/access-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Rentals | Swetha Luxury Cars</title>
+
+    <link rel="stylesheet" href="rentals.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<header>
-    <h1>🚗 Swetha Luxury Cars Rentals</h1>
-    <p>Choose Your Perfect Rental Car</p>
-</header>
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="../home/index.html" class="logo">
+            <i class="fa-solid fa-car-side"></i> Swetha Luxury Cars
+        </a>
 
-<div class="search-box">
-    <input type="text" id="searchInput" placeholder="Search Rental Cars...">
-</div>
+        <nav>
+            <a href="../home/index.html">Home</a>
+            <a href="../cars/cars.html">Cars</a>
+            <a href="rentals.html" class="active">Rentals</a>
+            <a href="../carwash/carwash.html">Car Wash</a>
+            <a href="../comapre/compare.html">Compare</a>
+        </nav>
+    </header>
 
-<section class="rental-container">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">PREMIUM CAR RENTALS</span>
+            <h1>Your Journey.<br><span>Your Choice.</span></h1>
+            <p>Select your favourite car, choose your rental date and send a booking request.</p>
+            <a href="#rentalCars" class="primary-btn">
+                Explore Rental Cars <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
 
-    <div class="rental-card">
-        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop" alt="BMW M4">
-        <h2>BMW M4</h2>
-        <p>₹15,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
+    <!-- Search -->
+    <section class="rental-section" id="rentalCars">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">OUR COLLECTION</span>
+                <h2>Cars Available for Rent</h2>
+                <p>Choose the car that suits your journey.</p>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="carSearch" placeholder="Search cars...">
+            </div>
+        </div>
+
+        <div class="car-grid" id="carGrid">
+
+            <!-- BMW -->
+            <article class="rental-card" data-name="BMW M4">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80"
+                     alt="BMW M4" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">LUXURY COUPE</span>
+                    <h3>BMW M4</h3>
+                    <p class="description">A sporty luxury car for an exciting drive.</p>
+                    <div class="price">₹15,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="BMW M4">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Audi -->
+            <article class="rental-card" data-name="Audi R8">
+                <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=900&q=80"
+                     alt="Audi R8" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">SUPERCAR</span>
+                    <h3>Audi R8</h3>
+                    <p class="description">Enjoy a premium sports car experience.</p>
+                    <div class="price">₹25,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Audi R8">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Mercedes -->
+            <article class="rental-card" data-name="Mercedes AMG GT">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80"
+                     alt="Mercedes AMG GT" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">LUXURY SPORTS</span>
+                    <h3>Mercedes AMG GT</h3>
+                    <p class="description">Style and performance for special journeys.</p>
+                    <div class="price">₹20,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Mercedes AMG GT">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Lamborghini -->
+            <article class="rental-card" data-name="Lamborghini Huracan">
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80"
+                     alt="Lamborghini Huracan" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">SUPERCAR</span>
+                    <h3>Lamborghini Huracan</h3>
+                    <p class="description">Make your occasion unforgettable.</p>
+                    <div class="price">₹50,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Lamborghini Huracan">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Ferrari -->
+            <article class="rental-card" data-name="Ferrari 488">
+                <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=900&q=80"
+                     alt="Ferrari 488" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">LUXURY SUPERCAR</span>
+                    <h3>Ferrari 488</h3>
+                    <p class="description">A premium sports car for special days.</p>
+                    <div class="price">₹45,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Ferrari 488">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Thar -->
+            <article class="rental-card" data-name="Mahindra Thar">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+                     alt="Mahindra Thar" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">OFF-ROAD SUV</span>
+                    <h3>Mahindra Thar</h3>
+                    <p class="description">An SUV for adventure and road trips.</p>
+                    <div class="price">₹5,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Mahindra Thar">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Fortuner -->
+            <article class="rental-card" data-name="Toyota Fortuner">
+                <img src="https://images.unsplash.com/photo-151 SUV?auto=format&fit=crop&w=900&q=80"
+                     alt="Toyota Fortuner" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80';">
+                <div class="car-info">
+                    <span class="car-category">PREMIUM SUV</span>
+                    <h3>Toyota Fortuner</h3>
+                    <p class="description">Comfortable space for family journeys.</p>
+                    <div class="price">₹8,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Toyota Fortuner">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Range Rover -->
+            <article class="rental-card" data-name="Range Rover Sport">
+                <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80"
+                     alt="Range Rover Sport" loading="lazy">
+                <div class="car-info">
+                    <span class="car-category">LUXURY SUV</span>
+                    <h3>Range Rover Sport</h3>
+                    <p class="description">Luxury and comfort for every journey.</p>
+                    <div class="price">₹30,000 <small>/ day</small></div>
+                    <button class="book-btn" data-car="Range Rover Sport">
+                        Book This Car <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="no-results" id="noResults" hidden>No matching cars found. Try another name.</p>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal" aria-hidden="true">
+        <div class="modal-content">
+
+            <button type="button" class="close-btn" id="closeModal"
+                    aria-label="Close booking form">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="eyebrow">RENTAL REQUEST</span>
+            <h2>Book Your Car</h2>
+            <p class="modal-subtitle">Check your selected car and enter your details.</p>
+
+            <form id="bookingForm">
+
+                <label for="selectedCar">Selected Car</label>
+                <input type="text" id="selectedCar" name="car" readonly required>
+
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName" name="customerName"
+                       placeholder="Enter your full name" required maxlength="80">
+
+                <label for="customerPhone">Phone Number</label>
+                <input type="tel" id="customerPhone" name="phone"
+                       placeholder="Enter 10-digit mobile number"
+                       pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="bookingDate">Pickup Date</label>
+                        <input type="date" id="bookingDate" name="date" required>
+                    </div>
+
+                    <div>
+                        <label for="rentalDays">Rental Days</label>
+                        <input type="number" id="rentalDays" name="days"
+                               min="1" max="30" value="1" required>
+                    </div>
+                </div>
+
+                <div class="total-box">
+                    <span>Estimated Rental Total</span>
+                    <strong id="estimatedTotal">₹15,000</strong>
+                </div>
+
+                <p class="form-note">
+                    This is a booking request, not a confirmed reservation.
+                </p>
+
+                <button type="submit" class="submit-btn">
+                    Submit Booking Request
+                </button>
+
+                <p id="bookingMessage" class="booking-message" role="status"></p>
+            </form>
+        </div>
     </div>
 
-    <div class="rental-card">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop" alt="Audi R8">
-        <h2>Audi R8</h2>
-        <p>₹25,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
+    <footer class="footer">
+        <h3>Swetha Luxury Cars</h3>
+        <p>Choose your car. Plan your journey.</p>
+        <p>© 2026 Swetha Luxury Cars. All rights reserved.</p>
+    </footer>
 
-    <div class="rental-card">
-        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&auto=format&fit=crop" alt="Mercedes AMG GT">
-        <h2>Mercedes AMG GT</h2>
-        <p>₹20,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&auto=format&fit=crop" alt="Lamborghini Huracan">
-        <h2>Lamborghini Huracan</h2>
-        <p>₹50,000 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&auto=format&fit=crop" alt="Ferrari 488">
-        <h2>Ferrari 488</h2>
-        <p>₹45,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.eKNIlwE3Pj3drrX_8fTDhQHaEK?r=0&pid=Api&P=0&h=180" alt="Mahindra Thar">
-        <h2>Mahindra Thar</h2>
-        <p>₹3,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.IRb_AzQM8HML99jK5l36QAHaEU?r=0&pid=Api&P=0&h=180" alt="Mahindra Thar ROXX">
-        <h2>Mahindra Thar ROXX</h2>
-        <p>₹4,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse4.mm.bing.net/th/id/OIP.C6H-tDD8YVpOLOwR568gHAHaEp?r=0&pid=Api&P=0&h=180" alt="Mahindra XUV700">
-        <h2>Mahindra XUV700</h2>
-        <p>₹4,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.hl9451dK7Z7OFdfLLELJBwHaEK?r=0&pid=Api&P=0&h=180" alt="Mahindra Scorpio N">
-        <h2>Mahindra Scorpio N</h2>
-        <p>₹3,800 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse2.mm.bing.net/th/id/OIP.59o6vsUcTFxtl_JpFN6mngHaE6?r=0&pid=Api&P=0&h=180" alt="Toyota Innova Crysta">
-        <h2>Toyota Innova Crysta</h2>
-        <p>₹4,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.On3-LlT8x2Q__utbZp6t5AHaEO?r=0&pid=Api&P=0&h=180" alt="Toyota Fortuner">
-        <h2>Toyota Fortuner</h2>
-        <p>₹6,000 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.q50kF1kb7v5sNTQwGayvBQHaE8?r=0&pid=Api&P=0&h=180" alt="Hyundai Creta">
-        <h2>Hyundai Creta</h2>
-        <p>₹2,800 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse4.mm.bing.net/th/id/OIP.-a8FFCWyrLd6ibUnIIRESAHaEO?r=0&pid=Api&P=0&h=180" alt="Hyundai Verna">
-        <h2>Hyundai Verna</h2>
-        <p>₹2,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.KEbUOykKTDz-XAkAh7g1DAHaES?r=0&pid=Api&P=0&h=180" alt="Maruti Suzuki Ertiga">
-        <h2>Maruti Suzuki Ertiga</h2>
-        <p>₹2,200 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.dBv9ibB-mLOD2m5qcDrgLgHaEe?r=0&pid=Api&P=0&h=180" alt="Tata Nexon">
-        <h2>Tata Nexon</h2>
-        <p>₹2,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse4.mm.bing.net/th/id/OIP.jsAc0RQ7hKGHin5jKcELWgHaEm?r=0&pid=Api&P=0&h=180" alt="Tata Harrier">
-        <h2>Tata Harrier</h2>
-        <p>₹3,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.hdOpOGj07f8O9AXuuYGgjgHaEK?r=0&pid=Api&P=0&h=180" alt="Tata Safari">
-        <h2>Tata Safari</h2>
-        <p>₹4,000 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.SbgyOo1mCPG5Od3hSoOk7QHaEb?r=0&pid=Api&P=0&h=180" alt="Tata Punch">
-        <h2>Tata Punch</h2>
-        <p>₹2,000 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.fK5cpJy2J0igtcu7EHigHgHaEK?r=0&pid=Api&P=0&h=180" alt="Hyundai Venue">
-        <h2>Hyundai Venue</h2>
-        <p>₹2,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse2.mm.bing.net/th/id/OIP.bpt6yIj37-iQPSerhLGTWgHaEK?r=0&pid=Api&P=0&h=180" alt="Hyundai Alcazar">
-        <h2>Hyundai Alcazar</h2>
-        <p>₹3,500 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse2.mm.bing.net/th/id/OIP.tj2qmOCEFCPlcy2MgUXrUQHaE8?r=0&pid=Api&P=0&h=180" alt="Toyota Innova Hycross">
-        <h2>Toyota Innova Hycross</h2>
-        <p>₹5,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.Lezbbu2mkWs8WfJ9IQBEaAHaEo?r=0&pid=Api&P=0&h=180" alt="Kia Seltos">
-        <h2>Kia Seltos</h2>
-        <p>₹2,800 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.doIri-jqB95W42TzZN9wbAHaEK?r=0&pid=Api&P=0&h=180" alt="Kia Sonet">
-        <h2>Kia Sonet</h2>
-        <p>₹2,200 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse2.mm.bing.net/th/id/OIP.LeXKKKNGwBJye_j_GukmUAEsDG?r=0&pid=Api&P=0&h=180" alt="MG Hector">
-        <h2>MG Hector</h2>
-        <p>₹3,500 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse2.mm.bing.net/th/id/OIP.D4ewWpMQxgR0o5okz2vZCAHaEo?r=0&pid=Api&P=0&h=180" alt="Range Rover Sport">
-        <h2>Range Rover Sport</h2>
-        <p>₹18,000 / Day</p>
-       <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.J5iIBEdwTd_FY9egHW5WGAHaEK?r=0&pid=Api&P=0&h=180" alt="Porsche 911">
-        <h2>Porsche 911</h2>
-        <p>₹30,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-    <div class="rental-card">
-        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&auto=format&fit=crop" alt="Rolls Royce Phantom">
-        <h2>Rolls Royce Phantom</h2>
-        <p>₹1,00,000 / Day</p>
-        <button onclick="bookCar('BMW M4')">Book Now</button>
-    </div>
-
-</section>
-
-<div id="bookingBox" class="booking-box">
-
-    <h2>🚗 Car Booking</h2>
-
-    <input type="text" id="customerName" placeholder="Enter Your Name">
-
-    <input type="tel" id="customerPhone" placeholder="Enter Phone Number">
-
-    <input type="text" id="selectedCar" placeholder="Selected Car" readonly>
-
-    <button onclick="confirmBooking()">Confirm Booking</button>
-
-</div>
-
-<script src="rentals.js"></script>
+    <script src="rentals.js"></script>
+</body>
+</html>

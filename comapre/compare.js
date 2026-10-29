@@ -1,112 +1,108 @@
-const cars = {
 
-"BMW M4":{
-price:"₹90,00,000",
-rent:"₹15,000 / Day",
-engine:"2993cc",
-speed:"250 km/h"
-},
+const cars = [
+    { name: "BMW M4", price: 9000000, rent: 15000 },
+    { name: "Audi R8", price: 20000000, rent: 25000 },
+    { name: "Mercedes AMG GT", price: 15000000, rent: 20000 },
+    { name: "Lamborghini Huracan", price: 40000000, rent: 50000 },
+    { name: "Ferrari 488", price: 35000000, rent: 45000 },
+    { name: "Mahindra Thar", price: 1299000, rent: 3500 },
+    { name: "Mahindra Thar ROXX", price: 1800000, rent: 4500 },
+    { name: "Mahindra XUV700", price: 2400000, rent: 4000 },
+    { name: "Mahindra Scorpio N", price: 2000000, rent: 3800 },
+    { name: "Toyota Innova Crysta", price: 2600000, rent: 4500 },
+    { name: "Toyota Fortuner", price: 3800000, rent: 6000 },
+    { name: "Hyundai Creta", price: 1800000, rent: 2800 },
+    { name: "Hyundai Verna", price: 1700000, rent: 2500 },
+    { name: "Maruti Suzuki Ertiga", price: 1300000, rent: 2200 },
+    { name: "Tata Nexon", price: 1500000, rent: 2500 },
+    { name: "Tata Harrier", price: 2500000, rent: 3500 },
+    { name: "Tata Safari", price: 2800000, rent: 4000 },
+    { name: "Tata Punch", price: 1000000, rent: 2000 },
+    { name: "Hyundai Venue", price: 1400000, rent: 2500 },
+    { name: "Hyundai Alcazar", price: 2200000, rent: 3500 },
+    { name: "Toyota Innova Hycross", price: 3200000, rent: 5000 },
+    { name: "Kia Seltos", price: 1800000, rent: 2800 },
+    { name: "Kia Sonet", price: 1300000, rent: 2200 },
+    { name: "MG Hector", price: 2300000, rent: 3500 },
+    { name: "Range Rover Sport", price: 12000000, rent: 18000 },
+    { name: "Porsche 911", price: 25000000, rent: 30000 },
+    { name: "Rolls Royce Phantom", price: 100000000, rent: 100000 }
+];
 
-"Audi R8":{
-price:"₹2,00,00,000",
-rent:"₹25,000 / Day",
-engine:"5204cc",
-speed:"330 km/h"
-},
+const car1Select = document.getElementById("car1");
+const car2Select = document.getElementById("car2");
+const result = document.getElementById("result");
+const message = document.getElementById("message");
 
-"Mercedes AMG GT":{
-price:"₹1,50,00,000",
-rent:"₹20,000 / Day",
-engine:"3982cc",
-speed:"315 km/h"
-},
-
-"Lamborghini Huracan":{
-price:"₹4,00,00,000",
-rent:"₹50,000 / Day",
-engine:"5204cc",
-speed:"325 km/h"
-},
-
-"Ferrari 488":{
-price:"₹3,50,00,000",
-rent:"₹45,000 / Day",
-engine:"3902cc",
-speed:"330 km/h"
-},
-
-"Mahindra Thar":{
-price:"₹12,99,000",
-rent:"₹3,500 / Day",
-engine:"2184cc",
-speed:"155 km/h"
-},
-
-"Toyota Fortuner":{
-price:"₹38,00,000",
-rent:"₹6,000 / Day",
-engine:"2755cc",
-speed:"190 km/h"
-},
-
-"Range Rover Sport":{
-price:"₹1,20,00,000",
-rent:"₹18,000 / Day",
-engine:"2997cc",
-speed:"250 km/h"
+function formatPrice(amount) {
+    return "₹" + amount.toLocaleString("en-IN");
 }
 
-};
-
-function compareCars(){
-
-let car1 =
-document.getElementById("car1").value;
-
-let car2 =
-document.getElementById("car2").value;
-
-if(car1==="" || car2===""){
-alert("Select 2 Cars");
-return;
+function loadCars() {
+    cars.forEach((car) => {
+        [car1Select, car2Select].forEach((select) => {
+            const option = document.createElement("option");
+            option.value = car.name;
+            option.textContent = car.name;
+            select.appendChild(option);
+        });
+    });
 }
 
-document.getElementById("result").innerHTML =
+function compareCars() {
+    const name1 = car1Select.value;
+    const name2 = car2Select.value;
 
-`
-<table border="1" style="margin:auto;background:white;color:black;border-collapse:collapse;width:80%;">
+    result.innerHTML = "";
+    message.textContent = "";
 
-<tr>
-<th>Feature</th>
-<th>${car1}</th>
-<th>${car2}</th>
-</tr>
+    if (!name1 || !name2) {
+        message.textContent = "Please select both cars.";
+        return;
+    }
 
-<tr>
-<td>Price</td>
-<td>${cars[car1].price}</td>
-<td>${cars[car2].price}</td>
-</tr>
+    if (name1 === name2) {
+        message.textContent = "Please select two different cars.";
+        return;
+    }
 
-<tr>
-<td>Rent</td>
-<td>${cars[car1].rent}</td>
-<td>${cars[car2].rent}</td>
-</tr>
+    const firstCar = cars.find(car => car.name === name1);
+    const secondCar = cars.find(car => car.name === name2);
 
-<tr>
-<td>Engine</td>
-<td>${cars[car1].engine}</td>
-<td>${cars[car2].engine}</td>
-</tr>
+    if (!firstCar || !secondCar) {
+        message.textContent = "Car details not found.";
+        return;
+    }
 
-<tr>
-<td>Top Speed</td>
-<td>${cars[car1].speed}</td>
-<td>${cars[car2].speed}</td>
-</tr>
-
-</table>
-`;
-
+    result.innerHTML = `
+        <div class="comparison-grid">
+            ${createCarCard(firstCar)}
+            ${createCarCard(secondCar)}
+        </div>
+    `;
 }
+
+function createCarCard(car) {
+    return `
+        <div class="car-result">
+            <h2>${car.name}</h2>
+            <div class="detail">
+                <strong>Purchase Price</strong>
+                <span class="price">${formatPrice(car.price)}</span>
+            </div>
+            <div class="detail">
+                <strong>Rental Price Per Day</strong>
+                <span class="price">${formatPrice(car.rent)}</span>
+            </div>
+        </div>
+    `;
+}
+
+function clearComparison() {
+    car1Select.value = "";
+    car2Select.value = "";
+    result.innerHTML = "";
+    message.textContent = "";
+}
+
+loadCars();
